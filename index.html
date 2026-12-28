@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christophe Mauceri | Réalisateur de spots IA et animateur 3D</title>
+<meta name="description" content="Christophe Mauceri réalise des spots publicitaires en IA, de l'idée au film monté. Animateur 3D de personnages depuis 2003.">
+<meta property="og:title" content="Christophe Mauceri, réalisateur de spots IA et animateur 3D">
+<meta property="og:image" content="https://christophemauceri.github.io/img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='4'><circle cx='16' cy='16' r='13' stroke='%23E8603C'/><circle cx='16' cy='16' r='7' stroke='%23F2A541'/></svg>">
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--ambre:#F2A541;--corail:#E8603C;--encre:#101418;--clair:#f7f3ec}
+*{box-sizing:border-box}
+body{margin:0;background:#2b1c12;color:var(--encre);font:18px/1.4 Outfit,"Segoe UI",sans-serif}
+#piste{height:460vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas.main{cursor:pointer}
+p,h2{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+nav{position:fixed;z-index:3;inset:12px 0 auto;display:flex;justify-content:center;gap:6px;pointer-events:none}
+nav button{pointer-events:auto;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#f3e6c8;color:var(--encre);font:600 16px Outfit,sans-serif;cursor:pointer;box-shadow:0 3px 8px #0006}
+nav button:hover{background:#fff}
+nav button[aria-current=true]{background:var(--encre);color:var(--clair)}
+.leg{position:fixed;z-index:2;inset:auto 0 0;height:19svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 max(5vw,18px) 10px;gap:12px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}
+.leg.on{opacity:1;visibility:visible}
+.leg>*{pointer-events:auto}
+.leg p{max-width:88ch;font-weight:500;text-wrap:balance}
+.leg small{font-size:15px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:0;border-radius:99px;font:600 17px Outfit,sans-serif;text-decoration:none;background:var(--encre);color:var(--clair);cursor:pointer}
+.btn:hover{background:#2c343c}
+dialog{border:0;padding:0;background:#000;border-radius:12px;width:min(92vw,calc(86vh*16/9));aspect-ratio:16/9;overflow:visible}
+dialog.v{width:min(92vw,calc(84vh*9/16));aspect-ratio:9/16}
+dialog::backdrop{background:#0a1a2be0}
+dialog iframe{width:100%;height:100%;border:0;border-radius:12px}
+dialog button{position:absolute;right:0;top:-52px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--clair);font:600 16px Outfit,sans-serif;cursor:pointer}
+#secours{position:fixed;inset:0;display:none;place-content:center;text-align:center;color:var(--clair);z-index:5;padding:24px}
+@media(max-width:700px){body{font-size:16px}nav{gap:4px;inset:8px 4px auto}nav button{padding:0 7px;white-space:nowrap;font-size:14px}.leg{height:25svh;gap:8px;line-height:1.3}.leg small{font-size:13px}.btn{min-height:44px;padding:0 18px;font-size:16px}}
+</style>
+</head>
+<body>
+<nav aria-label="Menu"></nav>
+<div id="piste"></div>
+<main>
+<section class="leg"><p data-en="I direct AI commercials, from the idea to the finished film. 3D character animator since 2003.">Je réalise des spots publicitaires en IA, de l'idée au film monté. Animateur 3D de personnages depuis 2003.</p><div class="btns"><button class="btn" data-go="1" data-en="Watch the films">Voir les films</button></div></section>
+<section class="leg"><p data-en="44 seconds, written and directed alone: script, casting, sets, shot generation, editing and sound.">44 secondes, écrites et réalisées seul : scénario, casting, décors, génération des plans, montage et son.</p><small data-en="Personal project, fictional brand. Images made with AI.">Projet personnel, marque fictive. Images réalisées avec l'IA.</small><button class="btn" data-y="KnbM_Dlbcyo" data-t="ABYSSE" data-en="Play ABYSSE">Lire ABYSSE</button></section>
+<section class="leg"><p data-en="Ads for my two apps, Focato and Comunicato, published on Instagram, TikTok and LinkedIn.">Les pubs de mes deux applications, Focato et Comunicato, publiées sur Instagram, TikTok et LinkedIn.</p><button class="btn" data-y="YbOOiEnFBpY" data-t="Reel IA" data-v data-en="Play the reel">Lire le reel</button></section>
+<section class="leg"><p data-en="Characters, animals and creatures, animated by hand in Maya or from motion capture.">Des personnages, des animaux et des créatures, animés à la main sous Maya ou à partir de motion capture.</p><small data-en="Leroy Merlin: Mathematic. Gama: personal project. Images belong to their owners.">Leroy Merlin : Mathematic. Gama : projet personnel. Les images appartiennent à leurs ayants droit.</small><button class="btn" data-y="KtZqwfw4BQg" data-t="Demo reel 2027" data-en="Play the demo reel">Lire la bande démo</button></section>
+<section class="leg"><p data-en="Two rounds of changes are included at each step. Once a step is approved, the next one builds on it.">Deux passes de retouches sont comprises à chaque étape. Une étape validée sert de base à la suivante.</p></section>
+<section class="leg"><p data-en="Tell me about it in a few lines, I will reply with a first idea and a quote.">Parlez-m'en en quelques lignes, je vous réponds avec une première idée et un devis.</p><div class="btns"><a class="btn" href="mailto:christophe.mauceri@outlook.com">christophe.mauceri@outlook.com</a><a class="btn" href="https://www.linkedin.com/in/christophe-mauceri-a91b8211" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.malt.fr/profile/christophemauceri" target="_blank" rel="noopener">Malt</a></div><small><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a> · <a href="simple.html" data-en="Simple version">Version simple</a></small></section>
+</main>
+<dialog id="film"><button type="button" data-en="Close">Fermer</button></dialog>
+<noscript><style>#secours{display:grid!important}nav,.leg{display:none}</style></noscript>
+<div id="secours"><p>La 3D ne peut pas s'afficher ici. <a href="simple.html">Voir la version simple</a></p></div>
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CARTES=[
+ {fr:'Accueil',en:'Home'},
+ {fr:'ABYSSE',en:'ABYSSE',fond:'#1590cf'},
+ {fr:'Pubs IA',en:'AI ads',fond:'#f0a23c'},
+ {fr:'3D',en:'3D',fond:'#e8603c'},
+ {fr:'Méthode',en:'Method',fond:'#f6ecd2',tfr:'Vous validez chaque étape',ten:'You approve every step'},
+ {fr:'Contact',en:'Contact',fond:'#1590cf',tfr:'Un produit à montrer ?',ten:'Got a product to show?'}];
+const N=CARTES.length;
+let langue='fr';try{langue=localStorage.lang=='en'?'en':'fr'}catch{}
+
+/* ---------- textes et menu ---------- */
+const nav=$('nav');
+CARTES.forEach((c,i)=>{if(!i)return;const b=document.createElement('button');b.onclick=()=>aller(i);nav.append(b);c.bouton=b});
+const bl=document.createElement('button');nav.append(bl);
+$$('[data-en]').forEach(e=>e.dataset.fr=e.textContent);
+function textes(){document.documentElement.lang=langue;$$('[data-en]').forEach(e=>e.textContent=e.dataset[langue]);
+ CARTES.forEach(c=>{if(c.bouton)c.bouton.textContent=c[langue]});bl.textContent=langue=='fr'?'EN':'FR';bl.setAttribute('aria-label',langue=='fr'?'English':'Français')}
+textes();
+const film=$('#film');
+function lire(b){film.className='v' in b.dataset?'v':'';const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.y+'?autoplay=1&rel=0';f.title=b.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';film.append(f);film.showModal()}
+film.onclose=()=>film.querySelector('iframe')?.remove();
+film.onclick=e=>{if(e.target==film||e.target.tagName=='BUTTON')film.close()};
+$$('[data-y]').forEach(b=>b.onclick=()=>lire(b));
+$$('[data-go]').forEach(b=>b.onclick=()=>aller(+b.dataset.go));
+
+/* ---------- défilement : une carte = un cran ---------- */
+const course=()=>(document.documentElement.scrollHeight-innerHeight)/(N-1);
+const aller=i=>scrollTo({top:i*course(),behavior:calme?'auto':'smooth'});
+let cible=scrollY/course(),p=cible,repos=Math.round(p),minuteur,doigt=false;
+addEventListener('touchstart',()=>{doigt=true;clearTimeout(minuteur)},{passive:true});
+addEventListener('touchend',()=>{doigt=false;caler()},{passive:true});
+function caler(){clearTimeout(minuteur);minuteur=setTimeout(()=>{if(doigt)return;const d=cible-repos;
+ let i=Math.abs(d)>.08?(d>0?Math.ceil(cible-.08):Math.floor(cible+.08)):repos;i=Math.max(0,Math.min(N-1,i));repos=i;
+ if(Math.abs(cible-i)>.004)aller(i)},160)}
+addEventListener('scroll',()=>{cible=scrollY/course();caler()},{passive:true});
+addEventListener('keydown',e=>{if(film.open||e.target.closest('a,button')&&e.key==' ')return;
+ const s={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(s){e.preventDefault();aller(Math.max(0,Math.min(N-1,Math.round(cible)+s)))}});
+
+/* ---------- 3D ---------- */
+let R;try{R=new THREE.WebGLRenderer({antialias:true})}catch{$('#secours').style.display='grid';throw 0}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color('#2b1c12');S.fog=new THREE.Fog('#4a3322',13,42);
+const FOV=34,ZC=10,cam=new THREE.PerspectiveCamera(FOV,1,.1,80);
+S.add(new THREE.HemisphereLight('#fff1dc','#7a5a40',1.75));
+const sol=new THREE.DirectionalLight('#ffe2b8',2.5);sol.position.set(-4.5,7,11);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.radius=5;sol.shadow.bias=-.0006;sol.shadow.normalBias=.02;
+Object.assign(sol.shadow.camera,{left:-10,right:10,top:9,bottom:-9,near:1,far:40});S.add(sol);
+
+const L=new THREE.TextureLoader(),img={};
+const charge=(n,u)=>L.loadAsync(u).then(t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;img[n]=t});
+await Promise.all([
+ ...['arche_corail','arche_bleue','collines_ambre_l','collines_kraft_l','nuage_creme','nuage_corail','nuage_bleu','pancarte','fil','ciel','creme','kraft'].map(n=>charge(n,'carton/'+n+'.webp')),
+ ...['abysse','requin','flacon','reel','gaston','chef','lea','fabio','dino','leroy','gama'].map(n=>charge(n,'img/'+n+'.jpg')),charge('photo','img/photo.png'),
+ document.fonts.load('800 80px Outfit'),document.fonts.load('600 40px Outfit')]).catch(e=>{$('#secours').style.display='grid';throw e});
+
+/* Un carton découpé : l'image devant, sa silhouette en kraft empilée derrière pour l'épaisseur */
+const sil=new Map();
+function silhouette(t){if(sil.has(t))return sil.get(t);const i=t.image,k=Math.min(1,900/i.width),c=toile(i.width*k,i.height*k),x=c.getContext('2d');x.drawImage(i,0,0,c.width,c.height);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);const s=new THREE.CanvasTexture(c);sil.set(t,s);return s}
+function toile(w,h){const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c}
+function carton(t,w,h,ep=.09,o={}){const g=new THREE.Group(),geo=new THREE.PlaneGeometry(w,h);
+ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:t,alphaTest:.5,alphaToCoverage:true,roughness:.95,side:THREE.DoubleSide}));m.castShadow=m.receiveShadow=true;g.add(m);g.face=m;
+ const n=o.n??6,s=silhouette(t);for(let i=1;i<=n;i++){const b=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:s,alphaTest:.5,alphaToCoverage:true,roughness:1,color:i==n||i==1?'#c79a68':i%2?'#7d5733':'#a97d4f',side:THREE.DoubleSide}));b.position.z=-ep*i/n;b.receiveShadow=true;g.add(b)}
+ return g}
+const teinte=(x,c,w,h,mode='multiply')=>{x.globalCompositeOperation=mode;x.fillStyle=c;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over'};
+let graine=7;const alea=()=>(graine=(graine*16807)%2147483647)/2147483647;
+/* contour coupé au cutter, légèrement irrégulier */
+function contour(x,pts,j){x.beginPath();pts.forEach((a,i)=>{const b=pts[(i+1)%pts.length],n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/46));for(let k=0;k<n;k++){const u=k/n,X=a[0]+(b[0]-a[0])*u+(alea()-.5)*j,Y=a[1]+(b[1]-a[1])*u+(alea()-.5)*j;i||k?x.lineTo(X,Y):x.moveTo(X,Y)}});x.closePath()}
+const tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+function police(x,s,txt,max,g=800){do{x.font=g+' '+s+'px Outfit';s-=2}while(x.measureText(txt).width>max&&s>12);return s+2}
+
+/* Lettres découpées */
+function lettres(txt,hMax,wMax,couleur='#fbf1d8'){const e=150,c=toile(10,10),x=c.getContext('2d');x.font='800 200px Outfit';const w=x.measureText(txt).width+60;c.width=w;c.height=270;x.font='800 200px Outfit';x.textBaseline='middle';x.fillStyle=couleur;x.fillText(txt,30,140);x.globalCompositeOperation='source-atop';x.globalAlpha=couleur=='#17323f'?.08:.5;x.drawImage(img.creme.image,0,0,w,270);
+ const k=Math.min(hMax/270,wMax/w);const g=carton(tex(c),w*k,270*k,.05,{n:3});g.w=w*k;g.h=270*k;return g}
+/* Tirage photo collé, avec bord papier */
+function tirage(t,w,h,rot=0,fy=.5,rond=false){const E=190,c=toile(w*E,h*E),x=c.getContext('2d'),b=rond?0:9,i=t.image;
+ if(rond){x.beginPath();x.arc(c.width/2,c.height/2,c.width/2-2,0,7);x.clip();x.fillStyle='#101418';x.fillRect(0,0,c.width,c.height)}
+ else{graine=Math.round(w*911+h*77);contour(x,[[4,4],[c.width-4,4],[c.width-4,c.height-4],[4,c.height-4]],3);x.fillStyle='#f8f1e0';x.fill()}
+ const W=c.width-2*b,H=c.height-2*b,k=Math.max(W/i.width,H/i.height),sw=W/k,sh=H/k;x.drawImage(i,(i.width-sw)/2,(i.height-sh)*fy,sw,sh,b,b,W,H);
+ const g=carton(tex(c),w,h,.03,{n:2});g.rotation.z=rot;return g}
+/* Bouton lecture : anneaux de carton, comme l'intro de la démo */
+function lecture(r){const g=new THREE.Group();[['#0E6E94',1.4],['#F2A541',1.2],['#E8603C',1]].forEach(([c,k],i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r*k,r*k,.05,48),new THREE.MeshStandardMaterial({color:c,roughness:.9}));m.rotation.x=Math.PI/2;m.position.z=i*.05;m.castShadow=m.receiveShadow=true;g.add(m)});
+ const f=new THREE.Shape([new THREE.Vector2(-.34*r,-.5*r),new THREE.Vector2(.56*r,0),new THREE.Vector2(-.34*r,.5*r)]),t=new THREE.Mesh(new THREE.ExtrudeGeometry(f,{depth:.04,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:'#101418',roughness:.9}));t.position.z=.125;t.castShadow=true;g.add(t);return g}
+
+/* ---------- composition des cartes ---------- */
+let monde,cartes=[],enseigne,nuages=[],dims;
+function carte(i,W,H,port){const c=CARTES[i],E=port?230:200,ong=port?.2:.42,cv=toile(W*E,(H+ong)*E),x=cv.getContext('2d'),w=cv.width,h=cv.height,o=ong*E;
+ graine=i*331+5;
+ const tw=(W-.5)/5,tx=(.25+(i-1)*tw)*E,tl=(tw-.08)*E,m=6;
+ contour(x,[[m,o],[tx,o],[tx+.06*E,m],[tx+tl-.06*E,m],[tx+tl,o],[w-m,o],[w-m,h-m],[m,h-m]],5);
+ x.save();x.clip();x.drawImage(img.creme.image,0,0,w,h);teinte(x,c.fond,w,h);
+ /* cannelures verticales sous la peinture */
+ for(let X=0;X<w;X+=E*.075){x.fillStyle='#0000000d';x.fillRect(X,0,E*.03,h);x.fillStyle='#ffffff0a';x.fillRect(X+E*.035,0,E*.02,h)}
+ x.restore();x.strokeStyle='#c99c68';x.lineWidth=5;x.stroke();
+ x.fillStyle=i==1||i==5?'#fff8e8':'#101418';x.textAlign='center';x.textBaseline='middle';police(x,.24*E,c[langue],tl-.16*E,700);if(!port)x.fillText(c[langue],tx+tl/2,o*.6);
+ const g=new THREE.Group(),corps=carton(tex(cv),W,H+ong,.12,{n:7});corps.position.y=(H+ong)/2;g.add(corps);g.i=i;
+ const pose=(o,X,Y,Z=.04)=>{o.position.set(X,Y,Z);g.add(o);return o},P=(n,w,h,X,Y,r=0,f)=>pose(tirage(img[n],w,h,r,f),X,Y);
+ const titre=c['t'+langue]||c[langue],m0=port?.16:.26,T=lettres(titre,port?.52:.72,W-2*m0,i==2||i==4?'#17323f':'#fbf1d8');pose(T,-W/2+m0+T.w/2,H-.08-T.h/2,.07);
+ const haut=H-.08-T.h-.02,U=W-2*m0;
+ const bas=port?.13*dims.H0:.095*dims.H0,D=haut-bas; /* le bas reste caché par les collines */
+ const jouer=(X,Y,r)=>{const b=lecture(r);b.position.set(X,Y,.08);g.add(b);g.bouton=b};
+ if(i==1||i==3){const n=i==1?['abysse','requin','flacon']:['dino','leroy','gama'];
+  if(port){const h1=U*9/16,h2=(U-.12)/2*.72;P(n[0],U,h1,0,haut-h1/2,.008);P(n[1],(U-.12)/2,h2,-U/4-.03,haut-h1-.12-h2/2,-.015);P(n[2],(U-.12)/2,h2,U/4+.03,haut-h1-.12-h2/2,.02);jouer(-U/2+.4,haut-h1+.36,.19)}
+  else{const h1=D,w1=Math.min(h1*16/9,U*.68),w2=U-w1-.16,h2=(h1-.14)/2;P(n[0],w1,h1,-U/2+w1/2,bas+D/2,.006);P(n[1],w2,h2,U/2-w2/2,bas+D-h2/2,-.014);P(n[2],w2,h2,U/2-w2/2,bas+h2/2,.018);jouer(-U/2+.55,bas+.55,.27)}}
+ if(i==2){const n=['gaston','chef','lea','fabio'];
+  if(port){const w1=U*.5,h1=Math.min(D,w1*16/9),q=U-w1-.12,hq=(h1-.1*1)/2;P('reel',w1,h1,-U/2+w1/2,haut-h1/2,-.012);P(n[0],q,hq,U/2-q/2,haut-hq/2,.015,.4);P(n[3],q,hq,U/2-q/2,haut-h1+hq/2,-.02,.4);jouer(-U/2+.36,haut-h1+.34,.18)}
+  else{const h1=D+T.h*.8,w1=h1*9/16;P('reel',w1,h1,U/2-w1/2,bas+h1/2,.014);jouer(U/2-w1+.45,bas+.48,.25);const l=U-w1-.2,q=(l-.36)/4;const hq=D;n.forEach((k,j)=>P(k,q,hq,-U/2+q/2+j*(q+.12),bas+D/2,(j%2?1:-1)*.014,.4))}}
+ if(i==4){const E2=[['Brief et scénario','Casting des personnages','Décors et ambiance','Storyboard','Plans vidéo','Montage, son et livraison'],['Brief and script','Character casting','Sets and mood','Storyboard','Video shots','Edit, sound and delivery']][+(langue=='en')],k=port?1:3,li=6/k,cw=U/k,ch=D/li,cc=['#E8603C','#F2A541','#0E6E94'];
+  E2.forEach((s,j)=>{const cx=-U/2+(j%k)*cw,cy=haut-(Math.floor(j/k)+.5)*ch,r=port?.16:.26,q=cw-2*r-.24,z=toile(q*190,ch*.8*190),y=z.getContext('2d');
+   const d=lecture(r*.8);d.children.slice(1).forEach(e=>d.remove(e));d.children[0].material.color.set(cc[j%3]);d.children[0].scale.set(.85,1,.85);pose(d,cx+r,cy,.04);
+   const num=lettres(String(j+1),r*1.7,r*1.4,j%3==1?'#17323f':'#fbf1d8');pose(num,cx+r,cy,.1);
+   y.fillStyle='#17323f';y.textBaseline='middle';const f=(port?.17:.23)*190;y.font='700 '+f+'px Outfit';const mots=s.split(' '),li2=[''];mots.forEach(m=>{const e=(li2.at(-1)+' '+m).trim();if(y.measureText(e).width>z.width&&li2.at(-1))li2.push(m);else li2[li2.length-1]=e});li2.forEach((t,a)=>y.fillText(t,0,z.height/2+(a-(li2.length-1)/2)*f*1.1));
+   const tt=new THREE.Mesh(new THREE.PlaneGeometry(q,ch*.8),new THREE.MeshStandardMaterial({map:tex(z),transparent:true,roughness:1}));tt.receiveShadow=true;pose(tt,cx+2*r+.14+q/2,cy,.02)})}
+ if(i==5){const d=port?Math.min(U*.72,D*.62):D,X=port?0:-U/2+d/2+.15,Y=haut-d/2;[['#101418',.5],['#F2A541',.46],['#E8603C',.42]].forEach(([k,r],j)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(d*r,d*r,.05,64),new THREE.MeshStandardMaterial({color:k,roughness:.9}));m.rotation.x=Math.PI/2;m.castShadow=m.receiveShadow=true;pose(m,X,Y,.03+j*.05)});pose(tirage(img.photo,d*.76,d*.76,0,.5,true),X,Y,.19);
+  {const q=port?U:U-d-.55,hz=port?D-d-.1:D,z=toile(q*190,hz*190),y=z.getContext('2d');y.fillStyle='#fff8e8';y.textBaseline='middle';const t=langue=='fr'?['La Ciotat, près de Marseille.','Je travaille surtout à distance.','Français, italien, espagnol, anglais.','Disponible dès janvier 2027.']:['La Ciotat, near Marseille.','I mostly work remotely.','French, Italian, Spanish, English.','Available from January 2027.'];
+   let f=52;t.forEach(s=>f=Math.min(f,police(y,52,s,z.width-10,600)));y.font='600 '+f+'px Outfit';t.forEach((s,a)=>y.fillText(s,0,z.height/2+(a-1.5)*f*1.55));const tt=new THREE.Mesh(new THREE.PlaneGeometry(q,hz),new THREE.MeshStandardMaterial({map:tex(z),transparent:true,roughness:1}));pose(tt,U/2-q/2,bas+hz/2,.02)}}
+ return g}
+
+function construire(){
+ if(monde){S.remove(monde);monde.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}
+ monde=new THREE.Group();S.add(monde);cartes=[];nuages=[];
+ const w=innerWidth,h=innerHeight,a=w/h,port=a<.95;R.setSize(w,h,false);cam.aspect=a;cam.updateProjectionMatrix();
+ const vue=z=>{const H=2*(ZC-z)*Math.tan(FOV*Math.PI/360);return[H*a,H]},[W0,H0]=vue(0);
+ const W=port?W0*.9:Math.min(7.2,W0*.72),H=port?H0*.62:H0*.63,sol0=port?-H0*.33:-H0*.345;dims={W,H,sol0,port,H0,W0};
+ /* décor, du fond vers l'avant */
+ const [fw,fh]=vue(-24),ciel=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:img.ciel,fog:false}));{const k=Math.max(fw/1500,fh/1062)*1.12;ciel.scale.set(1500*k,1062*k,1);ciel.position.set(0,fh*.04,-24)}monde.add(ciel);
+ const AR={arche_corail:{ow:.435,oh:.4546,ar:1.0348},arche_bleue:{ow:.4348,oh:.4543,ar:1.066}};
+ const arche=(n,z,kx,ky)=>{const [vw,vh]=vue(z),A=AR[n];let oh=vh*ky,ow=vw*kx;const H=oh/A.oh,L=ow/A.ow;const g=carton(img[n],L,H,.28,{n:8});g.position.set(0,vh*(port?.05:.03),z);monde.add(g)};
+ arche('arche_corail',-15.5,.7,.72);arche('arche_bleue',-9.5,.8,.8);arche('arche_corail',-1.6-(N-1)*.0-2.6,.93,.93);
+ const colline=(n,z,part,dx,ar,l,ay=1)=>{const [vw,vh]=vue(z),L=Math.max(vw*l,vh*l*1.3),H=L/ar*ay,g=carton(img[n],L,H,.12,{n:5});g.position.set(dx,-vh/2+vh*part-H/2,z);monde.add(g);return g};
+ colline('collines_kraft_l',-13,.4,.6,1800/555,1.7);colline('collines_ambre_l',-7.5,.32,-1,2000/828,1.6);
+ const cp=port?.29:.262;
+ colline('collines_kraft_l',4.3,cp+.028,.3,1800/555,1.5,.6);colline('collines_ambre_l',5.6,cp+(port?.02:.04),0,2000/828,1.35,port?.7:.42);
+ [['nuage_creme',-.36,.3,-6.5,1.9],['nuage_corail',.38,.33,-7,1.6],['nuage_bleu',.2,.36,-12,2],['nuage_creme',-.16,.38,-13,1.8]].forEach(([n,x,y,z,t],i)=>{const [vw,vh]=vue(z),g=new THREE.Group();const k=port?.75:1,c=carton(img[n],t*k,t*k*200/304,.1,{n:4});c.position.y=-4;g.add(c);const f=carton(img.fil,.12,4,.01,{n:1});f.position.set(0,-2,-.06);g.add(f);g.position.set(vw*x,vh*y+4,z);g.ph=i*1.7;monde.add(g);nuages.push(g)});
+ /* pancarte au nom, suspendue */
+ enseigne=new THREE.Group();{const pw=port?W0*.86:Math.min(4.9,W0*.5),ph=pw*810/1200,s=carton(img.pancarte,pw,ph,.13,{n:7}),lf=6;s.position.y=-lf-ph*.37;enseigne.add(s);[-1,1].forEach(k=>{const f=carton(img.fil,.17,lf+.1,.02,{n:1});f.position.set(k*pw*.41,-lf/2,-.02);enseigne.add(f)});enseigne.ph=ph;enseigne.position.set(0,H0*(port?.13:.1)+lf+ph*.0,.9)}monde.add(enseigne);
+ for(let i=1;i<N;i++){const g=carte(i,W,H,port);cartes.push(g);monde.add(g)}
+ placer(0)}
+
+/* ---------- mouvement ---------- */
+const doux=t=>t*t*(3-2*t);let mx=0,my=0,cx=0,cy=0,actif=-1;
+function placer(t){const {H,sol0,port,H0}=dims,pas=Math.floor(t*8)/8,vent=calme?0:1;
+ cartes.forEach(g=>{const d=g.i-p;g.visible=d>-1.25;
+  if(d>=0){/* attend son tour derrière, comme dans un classeur rotatif */const e=Math.min(d,1);g.position.set(0,sol0+d*(port?.3:.44)+Math.sin(e*Math.PI)*.35,-d*1.15);g.rotation.set(-.16*Math.min(d,1.5)-Math.sin(e*Math.PI)*.16,0,0)}
+  else{/* bascule vers nous puis passe sous les collines */const k=-d,q=k*k*(1.6-.6*k);g.position.set(0,sol0-q*2.6,k*.9);g.rotation.set(q*1.75,0,0)}});
+ const k=Math.max(0,p);enseigne.visible=k<.97;enseigne.position.y=H0*(port?.1:.205)+6+doux(Math.min(1,k))*H0*1.05;enseigne.rotation.z=Math.sin(pas*1.3)*.018*vent;enseigne.rotation.y=Math.sin(pas*.9)*.05*vent;
+ nuages.forEach(n=>n.rotation.z=Math.sin(pas*.8+n.ph)*.02*vent);
+ const c=cartes[Math.round(p)-1];if(c?.bouton)c.bouton.scale.setScalar(survol?1.12:1);
+ cam.position.set(cx*.55,.25-cy*.3,ZC);cam.lookAt(cx*.12,0,-2)}
+function menu(){const i=Math.max(0,Math.min(N-1,Math.round(p)));if(i==actif)return;actif=i;$$('.leg').forEach((e,j)=>e.classList.toggle('on',i==j));CARTES.forEach((c,j)=>c.bouton?.setAttribute('aria-current',i==j))}
+let avant=performance.now(),nb=0,somme=0;
+function image(t){const dt=Math.min(.05,(t-avant)/1000);avant=t;if(nb<120&&++nb>30&&(somme+=dt)&&nb==120&&somme/90>.03)R.setPixelRatio(1);p=calme?cible:p+(cible-p)*(1-Math.exp(-dt*9));if(Math.abs(cible-p)<.0005)p=cible;cx+=(mx-cx)*(1-Math.exp(-dt*4));cy+=(my-cy)*(1-Math.exp(-dt*4));menu();placer(t/1000);R.render(S,cam)}
+
+/* ---------- souris ---------- */
+const ray=new THREE.Raycaster();let survol=false;
+function viser(e){ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);const r=ray.intersectObjects(cartes.filter(c=>c.visible),true)[0];if(!r)return;let o=r.object;while(o&&!cartes.includes(o))o=o.parent;return o}
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!calme){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}const c=viser(e),i=Math.round(p);survol=!!c&&c.i==i&&!!c.bouton;R.domElement.classList.toggle('main',!!c&&(c.i!=i||!!c.bouton))});
+R.domElement.addEventListener('click',e=>{const c=viser(e);if(!c)return;const i=Math.round(p);if(c.i!=i)aller(c.i);else{const b=$$('.leg')[i].querySelector('[data-y]');if(b)lire(b)}});
+bl.onclick=()=>{langue=langue=='fr'?'en':'fr';try{localStorage.lang=langue}catch{}textes();construire()};
+let lw=innerWidth,lh=innerHeight,tr;addEventListener('resize',()=>{clearTimeout(tr);tr=setTimeout(()=>{if(innerWidth==lw&&Math.abs(innerHeight-lh)<120)return;lw=innerWidth;lh=innerHeight;construire();scrollTo(0,repos*course())},150)});
+construire();R.setAnimationLoop(image);
+</script>
+</body>
+</html>

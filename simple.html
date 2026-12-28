@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Christophe Mauceri | Réalisateur de spots IA et animateur 3D</title>
+<meta name="description" content="Christophe Mauceri réalise des spots publicitaires en IA, de l'idée au film monté. Animateur 3D de personnages depuis 2003.">
+<meta property="og:title" content="Christophe Mauceri, réalisateur de spots IA et animateur 3D">
+<meta property="og:image" content="https://christophemauceri.github.io/img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='4'><circle cx='16' cy='16' r='13' stroke='%23E8603C'/><circle cx='16' cy='16' r='7' stroke='%23F2A541'/></svg>">
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:dark;--nuit:#0a1a2b;--bleu:#0E6E94;--ambre:#F2A541;--corail:#E8603C;--encre:#101418;--clair:#f7f3ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--nuit);color:var(--clair);font:18px/1.55 Outfit,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ol,ul{margin:0}
+h1{font-size:clamp(44px,8vw,104px);line-height:.98;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.04;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;font-weight:600}
+:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
+.b{padding:clamp(56px,8vw,120px) max(5vw,20px)}
+.w{max-width:1240px;margin:auto}
+.txt{max-width:58ch}
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:14px max(5vw,20px)}
+nav a,nav button{min-height:44px;display:inline-flex;align-items:center;font:500 17px Outfit,sans-serif;text-decoration:none;color:var(--clair);background:none;border:0;padding:0;cursor:pointer}
+nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:6px}
+nav button{margin-left:auto;border:2px solid;border-radius:99px;padding:0 16px}
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;padding:110px max(5vw,20px) clamp(32px,5vw,64px);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0a1a2b99,#0a1a2b00 25%,#0a1a2b22 45%,#0a1a2b)}
+.hero p{font-size:clamp(20px,2.4vw,28px);line-height:1.3;max-width:32ch;margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;background:var(--corail);color:var(--encre)}
+.btn:hover{background:var(--ambre)}
+.btn.o{background:none;border:2px solid;color:inherit}
+.btn.o:hover{background:#ffffff22}
+.vid{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid.v{aspect-ratio:9/16}
+.vid i{position:absolute;left:46px;bottom:46px;width:92px;height:92px;border-radius:50%;background:var(--corail);box-shadow:0 0 0 9px var(--ambre),0 0 0 18px var(--bleu);transition:transform .2s}
+.vid i:after{content:"";position:absolute;left:36px;top:27px;border:solid transparent;border-width:19px 0 19px 29px;border-left-color:var(--encre)}
+.vid:hover i{transform:scale(1.08)}
+.tete{display:grid;grid-template-columns:1fr 1fr;gap:20px 6vw;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.note{font-size:15px;margin-top:14px;opacity:.85}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.duo img{border-radius:18px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.ambre{background:var(--ambre);color:var(--encre)}
+.pubs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.mur{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
+.mur figure{margin:0}
+.mur img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 45%;border-radius:18px}
+figcaption{font-size:15px;line-height:1.35;margin-top:8px}
+.trois{background:var(--encre)}
+.vid.q{aspect-ratio:16/9}
+.films{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.films figure{margin:0}
+.films img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+.credits{display:flex;flex-wrap:wrap;gap:6px 28px;list-style:none;padding:0;margin-top:44px;font-size:clamp(20px,2.4vw,30px);line-height:1.3;font-weight:600}
+.credits li:nth-child(3n+1){color:var(--ambre)}.credits li:nth-child(3n+2){color:#ff8a69}.credits li:nth-child(3n){color:#69bfe0}
+.meth{background:var(--clair);color:var(--encre)}
+.meth ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:48px;counter-reset:n}
+.meth li{counter-increment:n;display:grid;grid-template-columns:60px 1fr;gap:16px}
+.meth li:before{content:counter(n);width:48px;height:48px;margin:6px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;border:5px solid var(--corail)}
+.meth li:nth-child(3n+2):before{border-color:var(--ambre)}.meth li:nth-child(3n):before{border-color:var(--bleu)}
+.meth li p{font-size:17px}
+.moi{background:var(--bleu)}
+.moi .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6vw;align-items:center}
+.moi .w>img{width:min(78%,360px);margin:42px auto;border-radius:50%;background:var(--encre);box-shadow:0 0 0 12px var(--corail),0 0 0 24px var(--ambre),0 0 0 36px var(--encre)}
+.moi p{margin-top:18px}
+footer{background:var(--encre);padding:28px max(5vw,20px);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
+@media(max-width:820px){
+.tete,.pubs,.moi .w,.duo{grid-template-columns:1fr}
+.pubs .vid{max-width:360px;margin:auto}
+.meth ol{grid-template-columns:1fr;gap:24px}
+.films{grid-template-columns:1fr}
+.vid i{left:32px;bottom:32px;width:68px;height:68px;box-shadow:0 0 0 7px var(--ambre),0 0 0 14px var(--bleu)}
+.vid i:after{left:27px;top:20px;border-width:14px 0 14px 21px}
+nav{gap:0 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vid i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav aria-label="Menu"><a href="#abysse">ABYSSE</a><a href="#pubs" data-en="AI ads">Pubs IA</a><a href="#3d">3D</a><a href="#contact">Contact</a><button id="lg" type="button" lang="en">EN</button></nav>
+<img src="img/hero.jpg" alt="Une femme en robe corail marche dans un tunnel d'aquariums, image du spot ABYSSE">
+<div><h1>Christophe Mauceri</h1>
+<p data-en="I direct AI commercials, from the idea to the finished film. 3D character animator since 2003.">Je réalise des spots publicitaires en IA, de l'idée au film monté. Animateur 3D de personnages depuis 2003.</p>
+<div class="btns"><a class="btn" href="#abysse" data-en="Watch the films">Voir les films</a><a class="btn o" href="#contact" data-en="Send me your brief">Envoyer un brief</a></div></div>
+</header>
+<main>
+<section class="b" id="abysse"><div class="w">
+<div class="tete"><h2 data-en="ABYSSE, a perfume film">ABYSSE, un spot de parfum</h2>
+<p class="txt" data-en="44 seconds, written and directed alone: script, casting, sets, shot generation, editing and sound.">44 secondes, écrites et réalisées seul : scénario, casting, décors, génération des plans, montage et son.</p></div>
+<button class="vid" type="button" data-y="KnbM_Dlbcyo" data-t="ABYSSE"><img src="img/abysse.jpg" alt=""><i></i></button>
+<div class="duo"><img src="img/requin.jpg" alt="Gros plan d'un requin dans le bleu" loading="lazy"><img src="img/flacon.jpg" alt="Le flacon ABYSSE devant le requin" loading="lazy"></div>
+<p class="note" data-en="Personal project, fictional brand. Images made with AI.">Projet personnel, marque fictive. Images réalisées avec l'IA.</p>
+</div></section>
+
+<section class="b ambre" id="pubs"><div class="w pubs">
+<button class="vid v" type="button" data-y="YbOOiEnFBpY" data-t="Reel IA"><img src="img/reel.jpg" alt=""><i></i></button>
+<div><h2 data-en="Characters who act, even on a plate">Des personnages qui jouent, même dans une assiette</h2>
+<p class="txt" style="margin-top:18px" data-en="Ads for my two apps, Focato and Comunicato, published on Instagram, TikTok and LinkedIn. Some mix a 3D animated character with AI images.">Les pubs de mes deux applications, Focato et Comunicato, publiées sur Instagram, TikTok et LinkedIn. Certaines mélangent un personnage animé en 3D et des images IA.</p>
+<div class="mur">
+<figure><img src="img/gaston.jpg" alt="Gaston, un magret de canard avec un visage" loading="lazy"><figcaption data-en="Gaston, ad for Focato">Gaston, pub pour Focato</figcaption></figure>
+<figure><img src="img/chef.jpg" alt="Une cheffe en interview dans sa cuisine" loading="lazy"><figcaption data-en="Chef interviews, Focato">Interview des chefs, Focato</figcaption></figure>
+<figure><img src="img/lea.jpg" alt="Une femme assise dans son lit" loading="lazy"><figcaption>Léa et Alex, Comunicato</figcaption></figure>
+<figure><img src="img/fabio.jpg" alt="Fabio en pull de Noël, en dessin animé" loading="lazy"><figcaption>Fabio, Focato</figcaption></figure>
+</div></div></div></section>
+
+<section class="b trois" id="3d"><div class="w">
+<div class="tete"><h2 data-en="Over 20 years of 3D animation">Plus de 20 ans d'animation 3D</h2>
+<p class="txt" data-en="Series, commercials, game trailers and films. Characters, animals and creatures, animated by hand in Maya or from motion capture.">Séries, pubs, trailers de jeux et films. Des personnages, des animaux et des créatures, animés à la main sous Maya ou à partir de motion capture.</p></div>
+<button class="vid q" type="button" data-y="KtZqwfw4BQg" data-t="Demo reel 2027"><img src="img/dino.jpg" alt=""><i></i></button>
+<div class="films">
+<figure><img src="img/leroy.jpg" alt="Un père et sa fille, personnages 3D en laine" loading="lazy"><figcaption data-en="Leroy Merlin commercial, Mathematic">Pub Leroy Merlin, Mathematic</figcaption></figure>
+<figure><img src="img/gama.jpg" alt="Gama, un félin bleu aux grandes oreilles" loading="lazy"><figcaption data-en="Gama, personal project">Gama, projet personnel</figcaption></figure>
+</div>
+<ul class="credits"><li>Dead by Daylight</li><li>Leroy Merlin</li><li>Miraculous Ladybug</li><li>Hello Kitty</li><li>Puppy Dog Pals</li><li>Les As de la Jungle</li><li>Sackboy: A Big Adventure</li><li>Syberia: The World Before</li><li>Kaeloo</li><li>Sheep &amp; Wolves 2</li></ul>
+<p class="note" data-en="Character animation for studios: Mathematic, Big Company, Rainbow CGI, Sumo Digital, Koalabs, TAT, Blue Spirit, Wizart. Images belong to their owners.">Animation de personnages pour des studios : Mathematic, Big Company, Rainbow CGI, Sumo Digital, Koalabs, TAT, Blue Spirit, Wizart. Les images appartiennent à leurs ayants droit.</p>
+</div></section>
+
+<section class="b meth"><div class="w">
+<div class="tete"><h2 data-en="You approve every step">Vous validez chaque étape</h2>
+<p class="txt" data-en="Two rounds of changes are included at each step. Once a step is approved, the next one builds on it, so you always know where the film is going.">Deux passes de retouches sont comprises à chaque étape. Une étape validée sert de base à la suivante : vous savez toujours où va le film.</p></div>
+<ol>
+<li><div><h3 data-en="Brief and script">Brief et scénario</h3><p data-en="Your product, your audience, the story.">Votre produit, votre public, l'histoire.</p></div></li>
+<li><div><h3 data-en="Character casting">Casting des personnages</h3><p data-en="You choose the faces before anything moves.">Vous choisissez les visages avant que rien ne bouge.</p></div></li>
+<li><div><h3 data-en="Sets and mood">Décors et ambiance</h3><p data-en="Places, light and colours.">Lieux, lumière et couleurs.</p></div></li>
+<li><div><h3>Storyboard</h3><p data-en="The whole film in still images.">Tout le film en images fixes.</p></div></li>
+<li><div><h3 data-en="Video shots">Plans vidéo</h3><p data-en="Movement, acting and camera.">Le mouvement, le jeu et la caméra.</p></div></li>
+<li><div><h3 data-en="Edit, sound and delivery">Montage, son et livraison</h3><p data-en="The finished film, in the formats you need.">Le film fini, dans les formats dont vous avez besoin.</p></div></li>
+</ol></div></section>
+
+<section class="b moi" id="contact"><div class="w">
+<img src="img/photo.png" alt="Portrait de Christophe Mauceri" loading="lazy">
+<div><h2 data-en="Got a product to show?">Vous avez un produit à montrer ?</h2>
+<p class="txt" data-en="Tell me about it in a few lines, I will reply with a first idea and a quote.">Parlez-m'en en quelques lignes, je vous réponds avec une première idée et un devis.</p>
+<p class="txt" data-en="I live in La Ciotat, near Marseille, and mostly work remotely. I speak French, Italian, Spanish and English. Available from January 2027.">Je vis à La Ciotat, près de Marseille, et je travaille surtout à distance. Je parle français, italien, espagnol et anglais. Disponible dès janvier 2027.</p>
+<div class="btns"><a class="btn" href="mailto:christophe.mauceri@outlook.com">christophe.mauceri@outlook.com</a><a class="btn o" href="https://www.linkedin.com/in/christophe-mauceri-a91b8211" target="_blank" rel="noopener" data-en="Message me on LinkedIn">M'écrire sur LinkedIn</a><a class="btn o" href="https://www.malt.fr/profile/christophemauceri" target="_blank" rel="noopener" data-en="My Malt profile">Mon profil Malt</a></div></div>
+</div></section>
+</main>
+<footer><span>© 2026 Christophe Mauceri</span><a href="https://maucerichris.artstation.com" target="_blank" rel="noopener">ArtStation</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a><span data-en="Videos load from YouTube only when you press play.">Les vidéos se chargent depuis YouTube seulement quand vous cliquez.</span></footer>
+<script>{
+const T=[...document.querySelectorAll('[data-en]')];T.forEach(e=>e.dataset.fr=e.textContent);
+const B=document.getElementById('lg'),V=document.querySelectorAll('.vid');
+const set=l=>{document.documentElement.lang=l;T.forEach(e=>e.textContent=e.dataset[l]);B.textContent=l=='fr'?'EN':'FR';B.lang=l=='fr'?'en':'fr';B.setAttribute('aria-label',l=='fr'?'English':'Français');V.forEach(v=>v.setAttribute('aria-label',(l=='fr'?'Lire la vidéo ':'Play the video ')+v.dataset.t));try{localStorage.lang=l}catch{}};
+B.onclick=()=>set(document.documentElement.lang=='fr'?'en':'fr');
+let s;try{s=localStorage.lang}catch{}set(s=='en'?'en':'fr');
+V.forEach(v=>v.onclick=()=>{const d=document.createElement('div');d.className=v.className;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.y+'?autoplay=1&rel=0';f.title=v.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';d.append(f);v.replaceWith(d)});
+}</script>
+</body>
+</html>

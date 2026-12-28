@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mentions légales | Christophe Mauceri</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:300 800;font-display:swap}
+body{margin:0;background:#101418;color:#f7f3ec;font:18px/1.55 Outfit,"Segoe UI",sans-serif}
+main{max-width:680px;margin:auto;padding:32px 20px 72px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:clamp(36px,7vw,56px);line-height:1.05;margin:32px 0 8px}
+h2{font-size:22px;margin:36px 0 6px;color:#F2A541}
+p{margin:0 0 8px}
+a{color:inherit}
+header a{display:inline-flex;align-items:center;min-height:44px}
+button{min-height:44px;padding:0 16px;border:2px solid;border-radius:99px;background:none;color:inherit;font:500 17px Outfit,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid #F2A541;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./" data-en="Back to the site">Retour au site</a><button id="lg" type="button">EN</button></header>
+<h1 data-en="Legal notice">Mentions légales</h1>
+<h2 data-en="Publisher">Éditeur du site</h2>
+<p data-en="Christophe Mauceri, artist-author (France)">Christophe Mauceri, artiste-auteur</p>
+<p>SIRET : 439 358 409 00076</p>
+<p><span data-en="Email:">E-mail :</span> <a href="mailto:christophe.mauceri@outlook.com">christophe.mauceri@outlook.com</a></p>
+<p data-en="Publication director: Christophe Mauceri">Directeur de la publication : Christophe Mauceri</p>
+<h2 data-en="Hosting">Hébergement</h2>
+<p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, <span data-en="USA">États-Unis</span></p>
+<h2 data-en="Images and videos">Images et vidéos</h2>
+<p data-en="Images from studio productions belong to their owners. ABYSSE is a personal project for a fictional brand, made with AI.">Les images des productions de studios appartiennent à leurs ayants droit. ABYSSE est un projet personnel pour une marque fictive, réalisé avec l'IA.</p>
+<h2 data-en="Personal data">Données personnelles</h2>
+<p data-en="This site has no form and no audience tracking. It only remembers your language, in your browser. GitHub, the host, may log visitors' IP addresses for security.">Ce site n'a ni formulaire ni mesure d'audience. Il retient seulement votre langue, dans votre navigateur. GitHub, l'hébergeur, peut enregistrer l'adresse IP des visiteurs pour des raisons de sécurité.</p>
+<p data-en="Videos load from YouTube (Google) only when you press play. YouTube may then collect data under its own rules.">Les vidéos se chargent depuis YouTube (Google) seulement quand vous cliquez. YouTube peut alors collecter des données selon ses propres règles.</p>
+</main>
+<script>{
+const T=[...document.querySelectorAll('[data-en]')],B=document.getElementById('lg');T.forEach(e=>e.dataset.fr=e.textContent);
+const set=l=>{document.documentElement.lang=l;T.forEach(e=>e.textContent=e.dataset[l]);B.textContent=l=='fr'?'EN':'FR';B.setAttribute('aria-label',l=='fr'?'English':'Français');try{localStorage.lang=l}catch{}};
+B.onclick=()=>set(document.documentElement.lang=='fr'?'en':'fr');
+let s;try{s=localStorage.lang}catch{}set(s=='en'?'en':'fr');
+}</script>
+</body>
+</html>
